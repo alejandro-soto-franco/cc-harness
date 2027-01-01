@@ -1,26 +1,12 @@
 # cc-harness
 
-Multi-session Claude Code launcher backed by tmux.
+![Bash · tmux](https://img.shields.io/badge/Bash-tmux-365987?style=flat-square)
 
-`cc-harness` is a single-file bash CLI that runs many Claude Code sessions
-in parallel inside one tmux session, with one named window per project. A
-persistent menu window at index 0 is the control loop: you pick a
-project to spawn, switch to, kill, or edit. tmux keeps everything alive
-across SSH disconnects, terminal crashes, and lid closes. A forgotten
-claude session is exactly where you left it on the next attach.
+Run a Claude Code session for each project in its own tmux window. Window zero lists the projects and shows which sessions have stopped. After an SSH disconnect, reattach to the same session to recover the windows and their scrollback.
 
-## Purpose
+[Quick start](#quick-start) · [Configuration](#configuration) · [Subcommands](#subcommands)
 
-Running half a dozen Claude Code sessions in plain terminals means burned
-windows, lost scrollback, and "wait, was that the polybius shell or the
-fleming one?" tmux already solves the persistence problem; this tool adds
-the project list, the picker, the per-project working directory, and a few
-small ergonomics: tag-based filters, per-project flag overrides, a
-self-healing menu, and `[dead]` flagging when a claude crashes so the
-window does not silently disappear.
-
-It is intentionally small: one bash file, one tmux dependency, one
-optional `fzf` for nicer pickers. It has no daemon, telemetry or auto-update.
+Project tags filter the menu. A project can override the default flags. The launcher needs Bash and tmux. Install `fzf` for fuzzy search.
 
 ## Install
 
@@ -303,14 +289,12 @@ configured in `~/.tmux.conf` (default `Ctrl-b`).
 
 ## Exit codes
 
-| Code | Meaning |
-|------|---------|
-| 0 | success |
-| 1 | generic error |
-| 2 | usage error (unknown subcmd, bad flag) |
-| 3 | config error (parse, validation) |
-| 4 | tmux not running, session/window not found |
-| 5 | external dependency missing (claude, tmux) |
+- **0** · success
+- **1** · generic error
+- **2** · usage error (unknown subcmd, bad flag)
+- **3** · config error (parse, validation)
+- **4** · tmux not running, session/window not found
+- **5** · external dependency missing (claude, tmux)
 
 ## Troubleshooting
 
